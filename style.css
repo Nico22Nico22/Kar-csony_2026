@@ -1,0 +1,1146 @@
+/* ==========================================================================
+   BOGIM ADVENTI NAPTÁRA – stílus
+   A színeket itt, a :root részben tudod egy helyen állítani.
+   ========================================================================== */
+:root {
+  --ej:        #120a10;
+  --ej-2:      #1c0f18;
+  --bordo:     #7a1f35;
+  --bordo-2:   #4c1222;
+  --fenyo:     #1f5240;
+  --fenyo-2:   #12352a;
+  --arany:     #e8c07d;
+  --arany-2:   #b98a3e;
+  --rozsa:     #ff9fb8;
+  --rozsa-2:   #e0607f;
+  --krem:      #fbf3e6;
+  --krem-2:    #f1e2c9;
+  --tinta:     #3b2a24;
+
+  --szoveg:    #f6eadf;
+  --halk:      #cbb5a6;
+
+  --kartya:    rgba(255, 255, 255, .05);
+  --keret:     rgba(232, 192, 125, .22);
+
+  --f-cim:     'Dancing Script', 'Segoe Script', cursive;
+  --f-szam:    'Playfair Display', Georgia, serif;
+  --f-szoveg:  'Poppins', 'Segoe UI', Roboto, sans-serif;
+  --f-kez:     'Caveat', 'Segoe Script', cursive;
+
+  --ease:      cubic-bezier(.22, .61, .36, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--f-szoveg);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--szoveg);
+  background:
+    radial-gradient(120vw 70vh at 50% 110%, rgba(255, 140, 70, .16), transparent 60%),
+    radial-gradient(70vw 60vh at 10% 0%, rgba(122, 31, 53, .35), transparent 65%),
+    radial-gradient(60vw 50vh at 95% 15%, rgba(31, 82, 64, .30), transparent 65%),
+    var(--ej);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.zarolt { overflow: hidden; }
+
+button { font: inherit; color: inherit; }
+
+[hidden] { display: none !important; }
+
+::selection { background: var(--rozsa-2); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   Háttér: hó, kandallófény, konfetti
+   -------------------------------------------------------------------------- */
+#ho, #konfetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#ho { z-index: 1; }
+#konfetti { z-index: 60; }
+
+.kandallofeny {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 45vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(80% 100% at 50% 100%, rgba(255, 150, 80, .14), transparent 70%);
+  animation: lobog 5s ease-in-out infinite;
+}
+@keyframes lobog {
+  0%, 100% { opacity: .75; }
+  35%      { opacity: 1; }
+  60%      { opacity: .85; }
+}
+
+/* --------------------------------------------------------------------------
+   Előnézet sáv (csak Nico látja)
+   -------------------------------------------------------------------------- */
+.elonezet-sav {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--arany);
+  color: var(--ej);
+  font-size: .85rem;
+  font-weight: 500;
+}
+.elonezet-sav button {
+  border: 1px solid var(--ej);
+  background: transparent;
+  color: var(--ej);
+  border-radius: 99px;
+  padding: 2px 12px;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Fényfüzér a tetején
+   -------------------------------------------------------------------------- */
+.fenyfuzer {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2vw;
+  height: 46px;
+  overflow: hidden;
+}
+.fenyfuzer::before {
+  content: "";
+  position: absolute;
+  left: -5%; right: -5%;
+  top: -22px;
+  height: 40px;
+  border-bottom: 2px solid rgba(60, 40, 30, .9);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.fenyfuzer li {
+  position: relative;
+  width: 11px;
+  height: 18px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: var(--szin);
+  box-shadow: 0 2px 14px 3px var(--szin);
+  animation: villog 2.4s ease-in-out infinite;
+  animation-delay: var(--kesleltetes);
+}
+.fenyfuzer li::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: 2px;
+  width: 7px; height: 6px;
+  border-radius: 2px;
+  background: #3a2c22;
+}
+@keyframes villog {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; box-shadow: 0 2px 6px 1px var(--szin); }
+}
+
+/* --------------------------------------------------------------------------
+   Fejléc
+   -------------------------------------------------------------------------- */
+.oldal { position: relative; z-index: 2; }
+
+.fejlec {
+  text-align: center;
+  padding: clamp(28px, 7vw, 64px) 16px clamp(24px, 5vw, 44px);
+}
+.eyebrow {
+  font-size: .78rem;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--arany);
+  opacity: .9;
+}
+.focim {
+  font-family: var(--f-cim);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1.1;
+  margin: 8px 0 10px;
+  color: #fff;
+  text-shadow: 0 0 34px rgba(255, 130, 140, .55);
+}
+.alcim {
+  color: var(--halk);
+  font-size: clamp(.95rem, 3.4vw, 1.1rem);
+}
+.allapot {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: 1px solid var(--keret);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, .22);
+  backdrop-filter: blur(6px);
+  font-size: .95rem;
+}
+.allapot strong { color: var(--arany); font-weight: 500; }
+.allapot .visszaszamlalo {
+  font-family: var(--f-szam);
+  font-size: 1.25rem;
+  color: #fff;
+  letter-spacing: .02em;
+}
+
+/* --------------------------------------------------------------------------
+   A naptár rácsa és az ajtók
+   -------------------------------------------------------------------------- */
+.naptar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(110px, 19vw, 165px);
+  grid-auto-flow: dense;
+  gap: clamp(10px, 1.8vw, 16px);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.ajto {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ajto.szeles { grid-column: span 2; }
+.ajto.magas  { grid-row: span 2; }
+.ajto.nagy   { grid-column: span 2; grid-row: span 2; }
+
+.ajto-belso,
+.ajto-lap {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+/* ami az ajtó mögött van */
+.ajto-belso {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #3a1a22, #14080d 75%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(232, 192, 125, .25);
+}
+.ajto-emoji {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .5s .25s, transform .6s .25s var(--ease-back);
+}
+.ajto.nagy .ajto-emoji { font-size: clamp(3rem, 12vw, 5rem); }
+
+/* maga az ajtó */
+.ajto-lap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .9s var(--ease), box-shadow .3s;
+  background: var(--lap-hatter);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+/* szalag-keret */
+.ajto-lap::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgba(232, 192, 125, .45);
+  border-radius: 11px;
+  pointer-events: none;
+}
+/* finom fényes sáv */
+.ajto-lap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255, 255, 255, .14), transparent 40%);
+  pointer-events: none;
+}
+
+.szin-0 { --lap-hatter: linear-gradient(150deg, #8c2740, var(--bordo-2)); }
+.szin-1 { --lap-hatter: linear-gradient(150deg, #24614b, var(--fenyo-2)); }
+.szin-2 { --lap-hatter: linear-gradient(150deg, #5a2a3a, #2a1019); }
+.szin-3 { --lap-hatter: linear-gradient(150deg, #b0485f, #6d1d33); }
+.szin-4 { --lap-hatter: linear-gradient(150deg, #2c3a5c, #151b30); }
+
+.ajto-szam {
+  font-family: var(--f-szam);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6.5vw, 2.9rem);
+  line-height: 1;
+  color: var(--arany);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+}
+.ajto.nagy .ajto-szam { font-size: clamp(3.4rem, 13vw, 5.6rem); }
+.ajto-felirat {
+  font-family: var(--f-kez);
+  font-size: clamp(.95rem, 3.2vw, 1.2rem);
+  color: var(--krem-2);
+  opacity: .85;
+}
+.ajto-lakat {
+  position: absolute;
+  right: 12px; bottom: 9px;
+  font-size: .8rem;
+  opacity: .55;
+}
+
+.ajto:hover .ajto-lap,
+.ajto:focus-visible .ajto-lap { transform: rotateY(-12deg); }
+.ajto.zarva:hover .ajto-lap { transform: none; }
+.ajto:focus-visible { outline: 2px solid var(--arany); outline-offset: 3px; }
+
+.ajto.zarva .ajto-lap { filter: saturate(.75) brightness(.85); }
+
+/* a mai ajtó */
+.ajto.ma .ajto-lap {
+  box-shadow: 0 0 0 2px var(--arany), 0 0 32px 4px rgba(232, 192, 125, .45);
+  animation: pulzal 2.2s ease-in-out infinite;
+}
+@keyframes pulzal {
+  0%, 100% { box-shadow: 0 0 0 2px var(--arany), 0 0 22px 2px rgba(232, 192, 125, .35); }
+  50%      { box-shadow: 0 0 0 2px var(--arany), 0 0 42px 8px rgba(232, 192, 125, .6); }
+}
+
+/* már kinyitott ajtó: résnyire nyitva marad */
+.ajto.nyitott .ajto-lap { transform: rotateY(-72deg); animation: none; }
+.ajto.nyitott .ajto-emoji { opacity: 1; transform: scale(1); }
+.ajto.nyitott:hover .ajto-lap { transform: rotateY(-62deg); }
+
+.ajto.razkodik { animation: razkodas .45s; }
+@keyframes razkodas {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px) rotate(-1deg); }
+  40%      { transform: translateX(6px) rotate(1deg); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* --------------------------------------------------------------------------
+   Lábléc
+   -------------------------------------------------------------------------- */
+.lablec {
+  text-align: center;
+  padding: 20px 16px 90px;
+  color: var(--halk);
+  font-size: .9rem;
+}
+.lablec-alairas {
+  font-family: var(--f-cim);
+  font-size: 1.8rem;
+  color: var(--rozsa);
+}
+
+/* --------------------------------------------------------------------------
+   Felugró ablak
+   -------------------------------------------------------------------------- */
+.modal-hatter {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 4, 7, .78);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .35s;
+}
+.modal-hatter.lathato { opacity: 1; }
+.modal-hatter[hidden] { display: none; }
+
+.modal {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #24121c, #170b12);
+  border: 1px solid var(--keret);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(224, 96, 127, .15);
+  padding: clamp(22px, 5vw, 38px);
+  transform: translateY(18px) scale(.97);
+  transition: transform .45s var(--ease-back);
+  outline: none;
+}
+.modal-hatter.lathato .modal { transform: none; }
+
+.modal-bezar {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: -8px -8px 0 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--keret);
+  background: rgba(0, 0, 0, .35);
+  cursor: pointer;
+  z-index: 3;
+}
+.modal-bezar:hover { background: var(--bordo); }
+
+.modal-fej { text-align: center; margin-bottom: 22px; }
+.modal-datum {
+  font-size: .75rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--arany);
+}
+.modal-fej h2 {
+  font-family: var(--f-cim);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1.15;
+  margin-top: 4px;
+  color: #fff;
+}
+
+.modal-lab {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  gap: 10px;
+}
+.lapozo {
+  border: 1px solid var(--keret);
+  background: transparent;
+  color: var(--halk);
+  border-radius: 99px;
+  padding: 6px 16px;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.lapozo:hover:not(:disabled) { color: #fff; border-color: var(--arany); }
+.lapozo:disabled { opacity: .25; cursor: default; }
+
+/* --------------------------------------------------------------------------
+   Tartalom: levélpapír
+   -------------------------------------------------------------------------- */
+.bevezeto {
+  text-align: center;
+  color: var(--halk);
+  margin-bottom: 20px;
+}
+.bevezeto p + p { margin-top: 10px; }
+
+.papir {
+  position: relative;
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgba(59, 42, 36, .07) 31px 32px),
+    linear-gradient(180deg, var(--krem), var(--krem-2));
+  color: var(--tinta);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 40px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .4), inset 0 0 40px rgba(185, 138, 62, .18);
+  font-size: clamp(1rem, 3.6vw, 1.08rem);
+  line-height: 1.85;
+  font-weight: 400;
+}
+.papir p + p { margin-top: 1em; }
+.papir em { color: var(--bordo); }
+
+.papir.tortenet > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--f-szam);
+  font-size: 3.4em;
+  line-height: .9;
+  padding: 4px 8px 0 0;
+  color: var(--bordo);
+}
+
+.alairas {
+  margin-top: 1.4em;
+  text-align: right;
+  font-family: var(--f-cim);
+  font-size: 1.9rem;
+  color: var(--bordo);
+}
+
+/* --------------------------------------------------------------------------
+   Média (hang, videó, kép)
+   -------------------------------------------------------------------------- */
+.media {
+  margin: 0 0 22px;
+  text-align: center;
+}
+.media.utana { margin: 22px 0 0; }
+.media figcaption {
+  margin-top: 8px;
+  font-size: .85rem;
+  color: var(--halk);
+}
+.media audio { width: 100%; }
+.media video,
+.media img {
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 0 50px rgba(255, 120, 150, .3);
+}
+.media .keret-16-9 {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(255, 120, 150, .3);
+}
+.media .keret-16-9 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Gombok
+   -------------------------------------------------------------------------- */
+.gomb {
+  display: inline-block;
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 26px;
+  background: linear-gradient(135deg, var(--rozsa-2), var(--bordo));
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(224, 96, 127, .35);
+  transition: transform .25s var(--ease-back), box-shadow .25s;
+}
+.gomb:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 28px rgba(224, 96, 127, .5); }
+.gomb.halk {
+  background: transparent;
+  border: 1px solid var(--keret);
+  box-shadow: none;
+  color: var(--halk);
+}
+.kozepen { text-align: center; margin-top: 20px; }
+
+/* --------------------------------------------------------------------------
+   Kupon
+   -------------------------------------------------------------------------- */
+.kupon {
+  position: relative;
+  margin: 0 auto;
+  max-width: 480px;
+  padding: 26px 30px;
+  background: linear-gradient(135deg, var(--krem), var(--krem-2));
+  color: var(--tinta);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  /* fogazott szélek */
+  -webkit-mask: radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.kupon::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed rgba(122, 31, 53, .4);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.kupon-fej {
+  font-size: .72rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--arany-2);
+  font-weight: 600;
+}
+.kupon-cim {
+  font-family: var(--f-szam);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+  line-height: 1.25;
+  margin: 10px 0;
+  color: var(--bordo);
+}
+.kupon-apro { font-size: .92rem; line-height: 1.6; }
+.kupon-lab {
+  margin-top: 14px;
+  font-size: .75rem;
+  color: #8a6f60;
+}
+.pecset {
+  position: absolute;
+  top: 50%; left: 50%;
+  padding: 6px 18px;
+  border: 3px solid var(--rozsa-2);
+  border-radius: 10px;
+  color: var(--rozsa-2);
+  font-family: var(--f-szam);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: .12em;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(1.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .4s var(--ease-back), opacity .3s;
+  background: rgba(251, 243, 230, .6);
+}
+.kupon.bevaltva .pecset { opacity: .9; transform: translate(-50%, -50%) rotate(-14deg) scale(1); }
+.kupon-uzenet {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--rozsa);
+  min-height: 1.6em;
+}
+
+/* --------------------------------------------------------------------------
+   Kvíz
+   -------------------------------------------------------------------------- */
+.kviz-lepes {
+  font-size: .78rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--arany);
+  text-align: center;
+}
+.kviz-kerdes {
+  font-family: var(--f-szam);
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  line-height: 1.35;
+  text-align: center;
+  margin: 8px 0 20px;
+}
+.kviz-valaszok { display: grid; gap: 10px; }
+.kviz-valasz {
+  text-align: left;
+  border: 1px solid var(--keret);
+  background: var(--kartya);
+  border-radius: 14px;
+  padding: 13px 18px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.kviz-valasz:hover:not(:disabled) { background: rgba(255, 255, 255, .09); transform: translateX(3px); }
+.kviz-valasz:disabled { cursor: default; }
+.kviz-valasz.valasztott { border-color: var(--rozsa); background: rgba(224, 96, 127, .2); }
+.kviz-valasz.jo { border-color: var(--arany); background: rgba(232, 192, 125, .16); }
+.kviz-reakcio {
+  margin-top: 16px;
+  min-height: 1.7em;
+  text-align: center;
+  color: var(--rozsa);
+  font-weight: 400;
+}
+.kviz-eredmeny { text-align: center; }
+.kviz-eredmeny .nagy-szam {
+  font-family: var(--f-szam);
+  font-size: 4rem;
+  color: var(--arany);
+  line-height: 1.1;
+}
+
+/* --------------------------------------------------------------------------
+   Kibontós lista (Mikulás)
+   -------------------------------------------------------------------------- */
+.kibonto { list-style: none; display: grid; gap: 12px; }
+.kibonto li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--kartya);
+  border: 1px solid var(--keret);
+  animation: beuszik .55s var(--ease-back) both;
+}
+.kibonto .li-emoji { font-size: 1.6rem; line-height: 1.2; }
+@keyframes beuszik {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Memóriajáték
+   -------------------------------------------------------------------------- */
+.memoria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 2vw, 12px);
+  max-width: 380px;
+  margin: 0 auto;
+}
+.memoria-lap {
+  aspect-ratio: 3 / 4;
+  border: 0;
+  padding: 0;
+  background: none;
+  perspective: 600px;
+  cursor: pointer;
+}
+.memoria-lap span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  transition: transform .5s var(--ease);
+}
+.memoria-lap { position: relative; }
+.memoria-lap .hata {
+  background: linear-gradient(150deg, #8c2740, var(--bordo-2));
+  box-shadow: inset 0 0 0 2px rgba(232, 192, 125, .35);
+  font-size: 1.1rem;
+  color: var(--arany);
+}
+.memoria-lap .eleje {
+  background: var(--krem);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  transform: rotateY(180deg);
+}
+.memoria-lap.fel .hata   { transform: rotateY(180deg); }
+.memoria-lap.fel .eleje  { transform: rotateY(360deg); }
+.memoria-lap.megvan .eleje { box-shadow: 0 0 0 3px var(--arany), 0 0 18px rgba(232, 192, 125, .6); }
+.memoria-info {
+  text-align: center;
+  margin-top: 14px;
+  color: var(--halk);
+  font-size: .9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Számláló
+   -------------------------------------------------------------------------- */
+.szamlalo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 22px;
+}
+.szamlalo div {
+  padding: 14px 6px;
+  border-radius: 14px;
+  background: var(--kartya);
+  border: 1px solid var(--keret);
+  text-align: center;
+}
+.szamlalo b {
+  display: block;
+  font-family: var(--f-szam);
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--arany);
+  font-variant-numeric: tabular-nums;
+}
+.szamlalo small {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--halk);
+}
+.szamlalo-ossz {
+  text-align: center;
+  color: var(--halk);
+  margin-bottom: 20px;
+}
+.szamlalo-ossz strong { color: #fff; font-weight: 500; }
+
+/* --------------------------------------------------------------------------
+   Bakancslista
+   -------------------------------------------------------------------------- */
+.bakancs { list-style: none; display: grid; gap: 8px; }
+.bakancs label {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--kartya);
+  border: 1px solid var(--keret);
+  cursor: pointer;
+  transition: background .2s;
+}
+.bakancs label:hover { background: rgba(255, 255, 255, .08); }
+.bakancs input {
+  appearance: none;
+  flex: 0 0 22px;
+  width: 22px; height: 22px;
+  margin-top: 2px;
+  border: 2px solid var(--arany);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.bakancs input:checked { background: var(--arany); }
+.bakancs input:checked::after { content: "✓"; color: var(--ej); font-weight: 700; font-size: .85rem; }
+.bakancs input:checked + span { color: var(--halk); text-decoration: line-through; text-decoration-color: var(--arany); }
+
+/* --------------------------------------------------------------------------
+   Véletlen üzenet
+   -------------------------------------------------------------------------- */
+.veletlen-doboz {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  padding: 26px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--kartya);
+  border: 1px solid var(--keret);
+  text-align: center;
+  font-family: var(--f-kez);
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  line-height: 1.3;
+  color: #fff;
+}
+.veletlen-doboz.uj { animation: beuszik .5s var(--ease-back); }
+
+/* --------------------------------------------------------------------------
+   Képeslap
+   -------------------------------------------------------------------------- */
+.kepeslap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  perspective: 1400px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: block;
+}
+.kepeslap > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  transition: transform .9s var(--ease);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  overflow: hidden;
+}
+.kepeslap-eleje {
+  background:
+    radial-gradient(circle at 50% 56%, #ffe6a8 0 9%, #ffb36b 10% 11%, transparent 12%),
+    linear-gradient(180deg, #ff8f6b 0%, #ff6f91 34%, #b4508a 56%, #2e4f7a 57%, #1d3557 100%);
+}
+.kepeslap-eleje::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 57%; bottom: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(255, 200, 150, .18) 9px 11px);
+}
+.kepeslap-cim {
+  position: absolute;
+  top: 9%;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: var(--f-cim);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  color: #fff;
+  text-shadow: 0 3px 16px rgba(80, 20, 50, .6);
+  z-index: 1;
+}
+.kepeslap-datum {
+  position: absolute;
+  bottom: 7%;
+  right: 6%;
+  font-family: var(--f-kez);
+  font-size: 1.2rem;
+  color: #fff;
+  z-index: 1;
+}
+.kepeslap-hata {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, var(--krem), var(--krem-2));
+  color: var(--tinta);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4%;
+  padding: 5%;
+  text-align: left;
+}
+.kepeslap-szoveg {
+  font-family: var(--f-kez);
+  font-size: clamp(.95rem, 3.4vw, 1.3rem);
+  line-height: 1.3;
+  border-right: 1px solid rgba(59, 42, 36, .25);
+  padding-right: 6%;
+  overflow-y: auto;
+}
+.kepeslap-szoveg p + p { margin-top: .35em; }
+.kepeslap-cimzett {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  font-family: var(--f-kez);
+  font-size: clamp(.95rem, 3.4vw, 1.25rem);
+}
+.kepeslap-cimzett span { border-bottom: 1px solid rgba(59, 42, 36, .35); padding-bottom: 2px; }
+.belyeg {
+  position: absolute;
+  top: 5%; right: 5%;
+  width: 15%;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  background: #fff;
+  outline: 2px dashed rgba(122, 31, 53, .5);
+  outline-offset: -5px;
+}
+.kepeslap.fordit .kepeslap-eleje { transform: rotateY(-180deg); }
+.kepeslap.fordit .kepeslap-hata  { transform: rotateY(0); }
+.kepeslap-tipp { text-align: center; margin-top: 12px; color: var(--halk); font-size: .85rem; }
+
+/* --------------------------------------------------------------------------
+   Csillagos ég
+   -------------------------------------------------------------------------- */
+.egbolt {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 110%, rgba(122, 31, 53, .45), transparent 60%),
+    radial-gradient(ellipse at 20% 0%, rgba(60, 80, 140, .35), transparent 60%),
+    #080712;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .8);
+}
+.apro-csillag {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pislog 3s ease-in-out infinite;
+}
+@keyframes pislog { 50% { opacity: .25; } }
+.csillag {
+  position: absolute;
+  width: 34px; height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 34px;
+  color: #fff8d6;
+  text-shadow: 0 0 12px #ffe9a0, 0 0 24px #ffd56b;
+  animation: pislog 2.6s ease-in-out infinite;
+  transition: transform .3s var(--ease-back);
+}
+.csillag:hover { transform: scale(1.35); }
+.csillag.megtalalt { color: var(--rozsa); text-shadow: 0 0 12px var(--rozsa); animation: none; }
+.egbolt-uzenet {
+  min-height: 3.4em;
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--f-kez);
+  font-size: clamp(1.3rem, 5vw, 1.6rem);
+  line-height: 1.3;
+}
+.egbolt-szamlalo { text-align: center; color: var(--halk); font-size: .85rem; }
+
+/* --------------------------------------------------------------------------
+   Wrapped (Spotify-szerű diák)
+   -------------------------------------------------------------------------- */
+.wrapped {
+  position: relative;
+  aspect-ratio: 9 / 13;
+  max-height: 72vh;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  background: linear-gradient(160deg, var(--wr-a, #7a1f35), var(--wr-b, #1c0f18));
+  transition: background .6s;
+}
+.wrapped-csikok {
+  position: absolute;
+  top: 12px; left: 12px; right: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+.wrapped-csikok i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .3);
+  overflow: hidden;
+}
+.wrapped-csikok i.kesz { background: #fff; }
+.wrapped-dia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 28px 30px;
+  text-align: left;
+  animation: beuszik .6s var(--ease-back);
+}
+.wrapped-kicsi {
+  font-size: .8rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+.wrapped-nagy {
+  font-family: var(--f-szam);
+  font-weight: 700;
+  font-size: clamp(3rem, 15vw, 5rem);
+  line-height: 1;
+  margin: 10px 0;
+  color: #fff;
+  word-break: break-word;
+}
+.wrapped-kozepes {
+  font-family: var(--f-szam);
+  font-size: clamp(1.5rem, 6.5vw, 2.1rem);
+  line-height: 1.2;
+  color: #fff;
+}
+.wrapped-szoveg { font-size: 1.02rem; line-height: 1.55; opacity: .92; }
+.wrapped-lista { list-style: none; margin-top: 14px; display: grid; gap: 6px; }
+.wrapped-lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.15rem;
+}
+.wrapped-lista b { font-family: var(--f-szam); color: var(--arany); min-width: 1.4em; }
+.wrapped-lista small { margin-left: auto; opacity: .7; }
+.wrapped-emojik { font-size: clamp(2.4rem, 11vw, 3.4rem); letter-spacing: .15em; margin: 10px 0; }
+.wrapped-oszlopok {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40%;
+  margin: 16px 0 6px;
+}
+.wrapped-oszlopok div {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--arany), var(--rozsa-2));
+  transform-origin: bottom;
+  animation: nott .9s var(--ease) both;
+}
+@keyframes nott { from { transform: scaleY(0); } }
+.wrapped-honapok { display: flex; gap: 4px; font-size: .62rem; opacity: .7; }
+.wrapped-honapok span { flex: 1; text-align: center; }
+.wrapped-tipp { text-align: center; margin-top: 10px; color: var(--halk); font-size: .8rem; }
+
+/* --------------------------------------------------------------------------
+   Zene gomb, toast
+   -------------------------------------------------------------------------- */
+.zene-gomb {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--keret);
+  background: rgba(28, 15, 24, .85);
+  backdrop-filter: blur(6px);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+  transition: transform .25s var(--ease-back);
+}
+.zene-gomb:hover { transform: scale(1.08); }
+.zene-gomb[aria-pressed="true"] { border-color: var(--arany); box-shadow: 0 0 22px rgba(232, 192, 125, .45); animation: ringat 2s ease-in-out infinite; }
+@keyframes ringat { 50% { transform: rotate(-8deg) scale(1.05); } }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 80;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgba(28, 15, 24, .95);
+  border: 1px solid var(--keret);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  text-align: center;
+  font-size: .95rem;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .35s var(--ease-back);
+}
+.toast.lathato { opacity: 1; transform: translate(-50%, 0); }
+
+/* --------------------------------------------------------------------------
+   Mobil
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .naptar {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 27vw;
+  }
+  .ajto.szeles, .ajto.magas { grid-column: auto; grid-row: auto; }
+  .ajto.nagy { grid-column: span 2; grid-row: span 2; }
+  .ajto-felirat { display: none; }
+  .ajto.nagy .ajto-felirat { display: block; }
+
+  .modal-hatter { padding: 0; place-items: end center; }
+  .modal {
+    max-height: 94vh;
+    max-height: 94dvh;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .kepeslap { aspect-ratio: 3 / 2.6; }
+  .kepeslap-hata { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .kepeslap-szoveg { border-right: 0; padding-right: 14%; }
+  .kepeslap-cimzett { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
